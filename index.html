@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pratik Games</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { margin:0; font-family:Arial; background:#0f0f0f; color:white; }
+    header { text-align:center; padding:15px; background:#ff5722; font-size:20px; }
+    .games { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; padding:10px; }
+    .game { background:#1c1c1c; border-radius:10px; overflow:hidden; text-align:center; cursor:pointer; }
+    .game img { width:100%; }
+    #player { position:fixed; top:0; left:0; width:100%; height:100%; background:black; display:none; }
+    #player iframe { width:100%; height:100%; border:none; }
+    #closeBtn { position:absolute; top:10px; right:10px; background:red; padding:8px; }
+  </style>
+</head>
+
+<body>
+
+<header>🎮 Pratik Games</header>
+
+<div class="games">
+  <div class="game" onclick="playGame('garden-bloom')">
+    <img src="https://img.famobi.com/portal/html5games/images/tmp/Garden-Bloom-teaser.jpg">
+  </div>
+
+  <div class="game" onclick="playGame('bubble-woods')">
+    <img src="https://img.famobi.com/portal/html5games/images/tmp/Bubble-Woods-teaser.jpg">
+  </div>
+
+  <div class="game" onclick="playGame('8-ball-billiards-classic')">
+    <img src="https://img.famobi.com/portal/html5games/images/tmp/8-Ball-Billiards-Classic-teaser.jpg">
+  </div>
+</div>
+
+<div id="player">
+  <div id="closeBtn" onclick="closeGame()">❌ Close</div>
+  <iframe id="gameFrame"></iframe>
+</div>
+
+<script>
+function playGame(game){
+  document.getElementById("player").style.display="block";
+  document.getElementById("gameFrame").src="https://play.famobi.com/"+game+"/A1000-10";
+}
+function closeGame(){
+  document.getElementById("player").style.display="none";
+  document.getElementById("gameFrame").src="";
+}
+</script>
+
+</body>
+</html>
